@@ -1,7 +1,7 @@
 {
  "page": "https://sengi.run/benchmarks",
  "measured": "2026-11-22",
- "last_checked": "2026-11-22",
+ "last_checked": "2026-11-29",
  "bench_repo": "sengirunners/benchmarks",
  "bench_commit": "df58c01a8c3fa237c9903327dcde159b06c7c6bc",
  "method": {
@@ -206,9 +206,9 @@
   {
    "project": "black",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 53,
+   "median_s": 52,
    "min_s": 51,
    "max_s": 58,
    "median_queue_s": 9,
@@ -266,11 +266,11 @@
   {
    "project": "cli",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
    "median_s": 144,
    "min_s": 143,
-   "max_s": 157,
+   "max_s": 158,
    "median_queue_s": 10,
    "median_billed_minutes": 3,
    "median_cost_usd": 0.018
@@ -326,9 +326,9 @@
   {
    "project": "codex",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 289.5,
+   "median_s": 289,
    "min_s": 263,
    "max_s": 317,
    "median_queue_s": 10,
@@ -386,12 +386,12 @@
   {
    "project": "mastodon",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 105.5,
+   "median_s": 104,
    "min_s": 100,
    "max_s": 113,
-   "median_queue_s": 9.5,
+   "median_queue_s": 9,
    "median_billed_minutes": 2,
    "median_cost_usd": 0.012
   },
@@ -446,11 +446,11 @@
   {
    "project": "flask",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 12,
+   "median_s": 13,
    "min_s": 9,
-   "max_s": 13,
+   "max_s": 16,
    "median_queue_s": 10,
    "median_billed_minutes": 1,
    "median_cost_usd": 0.006
@@ -506,10 +506,10 @@
   {
    "project": "guava",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 621.5,
-   "min_s": 595,
+   "median_s": 615,
+   "min_s": 591,
    "max_s": 645,
    "median_queue_s": 10,
    "median_billed_minutes": 11,
@@ -566,12 +566,12 @@
   {
    "project": "vercel-ai",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 131.5,
+   "median_s": 132,
    "min_s": 110,
    "max_s": 144,
-   "median_queue_s": 10.5,
+   "median_queue_s": 11,
    "median_billed_minutes": 3,
    "median_cost_usd": 0.018
   },
@@ -626,9 +626,9 @@
   {
    "project": "pydantic",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 89,
+   "median_s": 91,
    "min_s": 84,
    "max_s": 100,
    "median_queue_s": 9,
@@ -686,12 +686,12 @@
   {
    "project": "typescript",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 348.5,
+   "median_s": 339,
    "min_s": 298,
    "max_s": 370,
-   "median_queue_s": 9.5,
+   "median_queue_s": 10,
    "median_billed_minutes": 6,
    "median_cost_usd": 0.036
   },
@@ -746,10 +746,10 @@
   {
    "project": "vite",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 168.5,
-   "min_s": 155,
+   "median_s": 166,
+   "min_s": 153,
    "max_s": 173,
    "median_queue_s": 10,
    "median_billed_minutes": 3,
@@ -806,12 +806,12 @@
   {
    "project": "vue",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
    "median_s": 36,
    "min_s": 34,
    "max_s": 45,
-   "median_queue_s": 10,
+   "median_queue_s": 11,
    "median_billed_minutes": 1,
    "median_cost_usd": 0.006
   },
@@ -866,12 +866,12 @@
   {
    "project": "fd",
    "runner": "premium-4",
-   "runs": 6,
+   "runs": 7,
    "failures": 0,
-   "median_s": 46,
+   "median_s": 45,
    "min_s": 41,
    "max_s": 50,
-   "median_queue_s": 9.5,
+   "median_queue_s": 10,
    "median_billed_minutes": 1,
    "median_cost_usd": 0.006
   }
@@ -2394,6 +2394,16 @@
   {
    "project": "black",
    "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 52,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136721966629"
+  },
+  {
+   "project": "black",
+   "runner": "premium-4",
    "rep": "f3",
    "conclusion": "success",
    "seconds": 51,
@@ -2730,6 +2740,16 @@
    "queue_s": 10,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327/job/136718927992"
+  },
+  {
+   "project": "cli",
+   "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 158,
+   "queue_s": 10,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136721632046"
   },
   {
    "project": "cli",
@@ -3074,6 +3094,16 @@
   {
    "project": "codex",
    "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 263,
+   "queue_s": 12,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136720501751"
+  },
+  {
+   "project": "codex",
+   "runner": "premium-4",
    "rep": "f3",
    "conclusion": "success",
    "seconds": 263,
@@ -3410,6 +3440,16 @@
    "queue_s": 85,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327/job/136718215475"
+  },
+  {
+   "project": "mastodon",
+   "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 101,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136721101595"
   },
   {
    "project": "mastodon",
@@ -3754,6 +3794,16 @@
   {
    "project": "flask",
    "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 16,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136722808030"
+  },
+  {
+   "project": "flask",
+   "runner": "premium-4",
    "rep": "f3",
    "conclusion": "success",
    "seconds": 13,
@@ -4090,6 +4140,16 @@
    "queue_s": 10,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327/job/136717607543"
+  },
+  {
+   "project": "guava",
+   "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 591,
+   "queue_s": 12,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136720501868"
   },
   {
    "project": "guava",
@@ -4434,6 +4494,16 @@
   {
    "project": "vercel-ai",
    "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 132,
+   "queue_s": 13,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136720501780"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "premium-4",
    "rep": "f3",
    "conclusion": "success",
    "seconds": 114,
@@ -4770,6 +4840,16 @@
    "queue_s": 7,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327/job/136719056816"
+  },
+  {
+   "project": "pydantic",
+   "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 91,
+   "queue_s": 12,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136721543937"
   },
   {
    "project": "pydantic",
@@ -5114,6 +5194,16 @@
   {
    "project": "typescript",
    "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 331,
+   "queue_s": 11,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136720501774"
+  },
+  {
+   "project": "typescript",
+   "runner": "premium-4",
    "rep": "f3",
    "conclusion": "success",
    "seconds": 370,
@@ -5450,6 +5540,16 @@
    "queue_s": 12,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327/job/136719166645"
+  },
+  {
+   "project": "vite",
+   "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 153,
+   "queue_s": 10,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136721903536"
   },
   {
    "project": "vite",
@@ -5794,6 +5894,16 @@
   {
    "project": "vue",
    "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 44,
+   "queue_s": 23,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136722216284"
+  },
+  {
+   "project": "vue",
+   "runner": "premium-4",
    "rep": "f3",
    "conclusion": "success",
    "seconds": 45,
@@ -6130,6 +6240,16 @@
    "queue_s": 9,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44862115327/job/136719948977"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-4",
+   "rep": "f2",
+   "conclusion": "success",
+   "seconds": 41,
+   "queue_s": 39,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/44863037012/job/136722493455"
   },
   {
    "project": "fd",
