@@ -29,6 +29,12 @@
       "label": "sengi-premium-4-ubuntu-2404",
       "name": "Sengi Premium",
       "tier": "premium"
+    },
+    {
+      "key": "premium-8",
+      "label": "sengi-premium-8-ubuntu-2404",
+      "name": "Sengi Premium",
+      "tier": "premium"
     }
   ],
   "price_source": "https://sengi.run/data/cheapest-github-actions-runners.json",
