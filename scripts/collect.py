@@ -115,6 +115,27 @@ def billed(seconds):
     return max(1, math.ceil(seconds / 60))
 
 
+RUNNER_OPTION = re.compile(r"^\s*-\s+(ubuntu-24\.04|sengi-[a-z0-9-]+-ubuntu-2404)\s*$")
+
+
+def workload_text(sha):
+    """The workflows and project list at a commit, minus the runner-choice list in bench.yml.
+
+    Adding a runner class to that list changes no job that already ran, so it is not a different
+    workload. Every other change (steps, projects, pins) still is."""
+    out = []
+    for path in (".github/workflows/bench.yml", ".github/workflows/hw.yml", "config/projects.json"):
+        done = subprocess.run(["git", "-C", str(ROOT), "show", f"{sha}:{path}"], capture_output=True, text=True)
+        if done.returncode == 0:
+            out.append(path)
+            out += [ln for ln in done.stdout.splitlines() if not RUNNER_OPTION.match(ln)]
+    return out
+
+
+def same_workload(sha_a, sha_b):
+    return workload_text(sha_a) == workload_text(sha_b)
+
+
 def main():
     projects = json.loads((ROOT / "config/projects.json").read_text())["projects"]
     rconf = json.loads((ROOT / "config/runners.json").read_text())
@@ -182,11 +203,8 @@ def main():
     shas = Counter(r["head_sha"] for r in measured)
     bench_commit = shas.most_common(1)[0][0] if shas else None
     for sha in shas:
-        if sha != bench_commit:
-            diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", sha, bench_commit, "--",
-                                   ".github/workflows", "config/projects.json"])
-            if diff.returncode != 0:
-                sys.exit(f"measured runs at {sha} and {bench_commit} ran different workflows; exclude one set")
+        if sha != bench_commit and not same_workload(sha, bench_commit):
+            sys.exit(f"measured runs at {sha} and {bench_commit} ran different workflows; exclude one set")
 
     req = urllib.request.Request(rconf["price_source"], headers={"User-Agent": "benchmarks-collector/1 (+https://github.com/sengirunners/benchmarks)"})
     prices = json.loads(urllib.request.urlopen(req, timeout=30).read())
