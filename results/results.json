@@ -1,7 +1,7 @@
 {
  "page": "https://sengi.run/benchmarks",
- "measured": "2026-11-22",
- "last_checked": "2026-11-29",
+ "measured": "2026-12-01",
+ "last_checked": "2026-12-01",
  "bench_repo": "sengirunners/benchmarks",
  "bench_commit": "df58c01a8c3fa237c9903327dcde159b06c7c6bc",
  "method": {
@@ -12,7 +12,7 @@
   "order": "One runner class at a time; at most four jobs at once within a run. One warm-up run per class first fills dependency caches.",
   "selection": "The project list is the whole workload list of an existing open-source CI benchmark suite, adopted before running it here. Each project is pinned to a release commit.",
   "exclusions": "Every run is listed. A job is left out of the medians only for the reason given next to it.",
-  "dates": "2026-11-19 to 2026-11-22"
+  "dates": "2026-11-19 to 2026-12-01"
  },
  "runners": [
   {
@@ -54,6 +54,14 @@
    "tier": "premium",
    "vcpu_measured": 4,
    "usd_per_minute": 0.006
+  },
+  {
+   "key": "premium-8",
+   "label": "sengi-premium-8-ubuntu-2404",
+   "name": "Sengi Premium, 8 vCPU",
+   "tier": "premium",
+   "vcpu_measured": 8,
+   "usd_per_minute": 0.012
   }
  ],
  "projects": [
@@ -158,12 +166,12 @@
   {
    "project": "black",
    "runner": "github",
-   "runs": 7,
+   "runs": 14,
    "failures": 0,
-   "median_s": 99,
-   "min_s": 89,
+   "median_s": 96,
+   "min_s": 85,
    "max_s": 137,
-   "median_queue_s": 2,
+   "median_queue_s": 3,
    "median_billed_minutes": 2,
    "median_cost_usd": 0.024
   },
@@ -216,12 +224,24 @@
    "median_cost_usd": 0.006
   },
   {
-   "project": "cli",
-   "runner": "github",
+   "project": "black",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 197,
-   "min_s": 176,
+   "median_s": 34,
+   "min_s": 32,
+   "max_s": 49,
+   "median_queue_s": 9,
+   "median_billed_minutes": 1,
+   "median_cost_usd": 0.012
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 187.5,
+   "min_s": 168,
    "max_s": 210,
    "median_queue_s": 2,
    "median_billed_minutes": 4,
@@ -276,16 +296,28 @@
    "median_cost_usd": 0.018
   },
   {
-   "project": "codex",
-   "runner": "github",
+   "project": "cli",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 394,
+   "median_s": 86,
+   "min_s": 80,
+   "max_s": 95,
+   "median_queue_s": 10,
+   "median_billed_minutes": 2,
+   "median_cost_usd": 0.024
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 439.5,
    "min_s": 353,
-   "max_s": 456,
-   "median_queue_s": 2,
-   "median_billed_minutes": 7,
-   "median_cost_usd": 0.084
+   "max_s": 565,
+   "median_queue_s": 2.5,
+   "median_billed_minutes": 8,
+   "median_cost_usd": 0.096
   },
   {
    "project": "codex",
@@ -336,13 +368,25 @@
    "median_cost_usd": 0.03
   },
   {
-   "project": "mastodon",
-   "runner": "github",
+   "project": "codex",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 165,
+   "median_s": 232,
+   "min_s": 221,
+   "max_s": 261,
+   "median_queue_s": 9,
+   "median_billed_minutes": 4,
+   "median_cost_usd": 0.048
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 174,
    "min_s": 119,
-   "max_s": 193,
+   "max_s": 207,
    "median_queue_s": 2,
    "median_billed_minutes": 3,
    "median_cost_usd": 0.036
@@ -396,13 +440,25 @@
    "median_cost_usd": 0.012
   },
   {
-   "project": "flask",
-   "runner": "github",
+   "project": "mastodon",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 18,
-   "min_s": 14,
-   "max_s": 23,
+   "median_s": 101,
+   "min_s": 91,
+   "max_s": 121,
+   "median_queue_s": 9,
+   "median_billed_minutes": 2,
+   "median_cost_usd": 0.024
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 18.5,
+   "min_s": 13,
+   "max_s": 25,
    "median_queue_s": 2,
    "median_billed_minutes": 1,
    "median_cost_usd": 0.012
@@ -456,13 +512,25 @@
    "median_cost_usd": 0.006
   },
   {
-   "project": "guava",
-   "runner": "github",
+   "project": "flask",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 729,
-   "min_s": 685,
-   "max_s": 742,
+   "median_s": 12,
+   "min_s": 10,
+   "max_s": 15,
+   "median_queue_s": 8,
+   "median_billed_minutes": 1,
+   "median_cost_usd": 0.012
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "runs": 12,
+   "failures": 2,
+   "median_s": 731.5,
+   "min_s": 683,
+   "max_s": 1000,
    "median_queue_s": 2,
    "median_billed_minutes": 13,
    "median_cost_usd": 0.156
@@ -516,13 +584,25 @@
    "median_cost_usd": 0.066
   },
   {
-   "project": "vercel-ai",
-   "runner": "github",
+   "project": "guava",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 220,
-   "min_s": 188,
-   "max_s": 223,
+   "median_s": 537,
+   "min_s": 519,
+   "max_s": 556,
+   "median_queue_s": 8,
+   "median_billed_minutes": 9,
+   "median_cost_usd": 0.108
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 203,
+   "min_s": 182,
+   "max_s": 227,
    "median_queue_s": 2,
    "median_billed_minutes": 4,
    "median_cost_usd": 0.048
@@ -576,14 +656,26 @@
    "median_cost_usd": 0.018
   },
   {
-   "project": "pydantic",
-   "runner": "github",
+   "project": "vercel-ai",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
+   "median_s": 91,
+   "min_s": 87,
+   "max_s": 115,
+   "median_queue_s": 8,
+   "median_billed_minutes": 2,
+   "median_cost_usd": 0.024
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
    "median_s": 129,
-   "min_s": 122,
-   "max_s": 150,
-   "median_queue_s": 2,
+   "min_s": 110,
+   "max_s": 164,
+   "median_queue_s": 2.5,
    "median_billed_minutes": 3,
    "median_cost_usd": 0.036
   },
@@ -636,14 +728,26 @@
    "median_cost_usd": 0.012
   },
   {
-   "project": "typescript",
-   "runner": "github",
+   "project": "pydantic",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 420,
-   "min_s": 411,
+   "median_s": 85,
+   "min_s": 82,
+   "max_s": 94,
+   "median_queue_s": 8,
+   "median_billed_minutes": 2,
+   "median_cost_usd": 0.024
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 418.5,
+   "min_s": 401,
    "max_s": 579,
-   "median_queue_s": 3,
+   "median_queue_s": 2,
    "median_billed_minutes": 7,
    "median_cost_usd": 0.084
   },
@@ -696,13 +800,25 @@
    "median_cost_usd": 0.036
   },
   {
-   "project": "vite",
-   "runner": "github",
+   "project": "typescript",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 275,
+   "median_s": 237,
+   "min_s": 233,
+   "max_s": 339,
+   "median_queue_s": 9,
+   "median_billed_minutes": 4,
+   "median_cost_usd": 0.048
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 269,
    "min_s": 230,
-   "max_s": 303,
+   "max_s": 614,
    "median_queue_s": 2,
    "median_billed_minutes": 5,
    "median_cost_usd": 0.06
@@ -756,13 +872,25 @@
    "median_cost_usd": 0.018
   },
   {
+   "project": "vite",
+   "runner": "premium-8",
+   "runs": 4,
+   "failures": 3,
+   "median_s": 106,
+   "min_s": 102,
+   "max_s": 109,
+   "median_queue_s": 7.5,
+   "median_billed_minutes": 2,
+   "median_cost_usd": 0.024
+  },
+  {
    "project": "vue",
    "runner": "github",
-   "runs": 7,
+   "runs": 14,
    "failures": 0,
-   "median_s": 53,
+   "median_s": 55.5,
    "min_s": 47,
-   "max_s": 66,
+   "max_s": 70,
    "median_queue_s": 2,
    "median_billed_minutes": 1,
    "median_cost_usd": 0.012
@@ -816,13 +944,25 @@
    "median_cost_usd": 0.006
   },
   {
-   "project": "fd",
-   "runner": "github",
+   "project": "vue",
+   "runner": "premium-8",
    "runs": 7,
    "failures": 0,
-   "median_s": 61,
+   "median_s": 32,
+   "min_s": 28,
+   "max_s": 53,
+   "median_queue_s": 7,
+   "median_billed_minutes": 1,
+   "median_cost_usd": 0.012
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "runs": 14,
+   "failures": 0,
+   "median_s": 68,
    "min_s": 55,
-   "max_s": 72,
+   "max_s": 73,
    "median_queue_s": 2,
    "median_billed_minutes": 2,
    "median_cost_usd": 0.024
@@ -874,6 +1014,18 @@
    "median_queue_s": 10,
    "median_billed_minutes": 1,
    "median_cost_usd": 0.006
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "runs": 7,
+   "failures": 0,
+   "median_s": 38,
+   "min_s": 35,
+   "max_s": 43,
+   "median_queue_s": 8,
+   "median_billed_minutes": 1,
+   "median_cost_usd": 0.012
   }
  ],
  "excluded": [
@@ -935,6 +1087,18 @@
   },
   {
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44878746674",
+   "reason": "warm-up run: fills each runner's dependency caches first; not measured"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46716951702",
+   "reason": "warm-up run: fills each runner's dependency caches first; not measured"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997",
+   "reason": "warm-up run: fills each runner's dependency caches first; not measured"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721315364",
    "reason": "warm-up run: fills each runner's dependency caches first; not measured"
   },
   {
@@ -2068,6 +2232,58 @@
   {
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/44852498053/job/136688053733",
    "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907042519",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907043427",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907044654",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907044753",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907048338",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907048517",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907048596",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46721007997/job/142907068206",
+   "reason": "runner ${{ needs.plan.outputs.label }} is not in config/runners.json"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142918473711",
+   "reason": "job failure"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142934909215",
+   "reason": "job failure"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142965230491",
+   "reason": "job failure"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142982639333",
+   "reason": "job failure"
+  },
+  {
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143017258802",
+   "reason": "job failure"
   }
  ],
  "runs": [
@@ -2140,6 +2356,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137197262111"
+  },
+  {
+   "project": "black",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 85,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142940532239"
+  },
+  {
+   "project": "black",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 127,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142956743341"
+  },
+  {
+   "project": "black",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 94,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142975556413"
+  },
+  {
+   "project": "black",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 89,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142991084285"
+  },
+  {
+   "project": "black",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 86,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143006228316"
+  },
+  {
+   "project": "black",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 117,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143022690991"
+  },
+  {
+   "project": "black",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 92,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143038405360"
   },
   {
    "project": "black",
@@ -2422,6 +2708,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137310974026"
   },
   {
+   "project": "black",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 32,
+   "queue_s": 46,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142919708596"
+  },
+  {
+   "project": "black",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 39,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142947857644"
+  },
+  {
+   "project": "black",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 34,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142966077692"
+  },
+  {
+   "project": "black",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 49,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142982467462"
+  },
+  {
+   "project": "black",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 33,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142997909294"
+  },
+  {
+   "project": "black",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 37,
+   "queue_s": 10,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143014644941"
+  },
+  {
+   "project": "black",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 34,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143029420770"
+  },
+  {
    "project": "cli",
    "runner": "github",
    "rep": "c1",
@@ -2490,6 +2846,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137196744201"
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 175,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142940751195"
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 180,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142955837579"
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 168,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142975007530"
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 192,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142990396488"
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 183,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143005921390"
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 170,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143021766856"
+  },
+  {
+   "project": "cli",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 195,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143038307480"
   },
   {
    "project": "cli",
@@ -2772,6 +3198,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137310624077"
   },
   {
+   "project": "cli",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 86,
+   "queue_s": 97,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142918255570"
+  },
+  {
+   "project": "cli",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 95,
+   "queue_s": 17,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142946900803"
+  },
+  {
+   "project": "cli",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 89,
+   "queue_s": 11,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142965207804"
+  },
+  {
+   "project": "cli",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 89,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142981403229"
+  },
+  {
+   "project": "cli",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 82,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142997198557"
+  },
+  {
+   "project": "cli",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 85,
+   "queue_s": 10,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143013910845"
+  },
+  {
+   "project": "cli",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 80,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143028645141"
+  },
+  {
    "project": "codex",
    "runner": "github",
    "rep": "c1",
@@ -2840,6 +3336,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137195149668"
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 511,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142934909200"
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 448,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142950702750"
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 512,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142969279227"
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 472,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142985131760"
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 465,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143000721959"
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 414,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143017258758"
+  },
+  {
+   "project": "codex",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 565,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143032282354"
   },
   {
    "project": "codex",
@@ -3122,6 +3688,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137309154743"
   },
   {
+   "project": "codex",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 221,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142915595796"
+  },
+  {
+   "project": "codex",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 232,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142944206311"
+  },
+  {
+   "project": "codex",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 236,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142962486322"
+  },
+  {
+   "project": "codex",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 227,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142978780726"
+  },
+  {
+   "project": "codex",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 237,
+   "queue_s": 25,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142994280484"
+  },
+  {
+   "project": "codex",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 261,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143010902220"
+  },
+  {
+   "project": "codex",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 225,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143026159730"
+  },
+  {
    "project": "mastodon",
    "runner": "github",
    "rep": "c1",
@@ -3190,6 +3826,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137195933593"
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 162,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142937114439"
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 207,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142952888423"
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 173,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142971835536"
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 206,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142987277582"
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 186,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143002766633"
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 173,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143019589210"
+  },
+  {
+   "project": "mastodon",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 181,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143034718781"
   },
   {
    "project": "mastodon",
@@ -3472,6 +4178,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137309903486"
   },
   {
+   "project": "mastodon",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 99,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142916783255"
+  },
+  {
+   "project": "mastodon",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 101,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142945591996"
+  },
+  {
+   "project": "mastodon",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 121,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142963557125"
+  },
+  {
+   "project": "mastodon",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 92,
+   "queue_s": 36,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142979886975"
+  },
+  {
+   "project": "mastodon",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 106,
+   "queue_s": 26,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142995421205"
+  },
+  {
+   "project": "mastodon",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 91,
+   "queue_s": 38,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143011974865"
+  },
+  {
+   "project": "mastodon",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 108,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143027210491"
+  },
+  {
    "project": "flask",
    "runner": "github",
    "rep": "c1",
@@ -3540,6 +4316,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137198310719"
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 19,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142943220578"
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 25,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142959725175"
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 22,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142978144405"
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 13,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142993638966"
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 25,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143008741949"
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 13,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143025280587"
+  },
+  {
+   "project": "flask",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 14,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143040848193"
   },
   {
    "project": "flask",
@@ -3822,6 +4668,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137311805634"
   },
   {
+   "project": "flask",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 14,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142921538977"
+  },
+  {
+   "project": "flask",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 15,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142949445479"
+  },
+  {
+   "project": "flask",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 10,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142967545748"
+  },
+  {
+   "project": "flask",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 12,
+   "queue_s": 25,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142984308482"
+  },
+  {
+   "project": "flask",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 11,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142999308374"
+  },
+  {
+   "project": "flask",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 12,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143016260037"
+  },
+  {
+   "project": "flask",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 13,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143030713031"
+  },
+  {
    "project": "guava",
    "runner": "github",
    "rep": "c1",
@@ -3890,6 +4806,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137195149683"
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "failure",
+   "seconds": 17,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142934909215"
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 683,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142950702820"
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 746,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142969279766"
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 738,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142985131669"
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 889,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143000722722"
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "failure",
+   "seconds": 16,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143017258802"
+  },
+  {
+   "project": "guava",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 1000,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143032282170"
   },
   {
    "project": "guava",
@@ -4172,6 +5158,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137309154578"
   },
   {
+   "project": "guava",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 555,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142915595912"
+  },
+  {
+   "project": "guava",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 534,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142944206381"
+  },
+  {
+   "project": "guava",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 556,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142962486212"
+  },
+  {
+   "project": "guava",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 546,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142978780988"
+  },
+  {
+   "project": "guava",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 537,
+   "queue_s": 11,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142994280114"
+  },
+  {
+   "project": "guava",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 531,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143010901975"
+  },
+  {
+   "project": "guava",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 519,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143026159593"
+  },
+  {
    "project": "vercel-ai",
    "runner": "github",
    "rep": "c1",
@@ -4240,6 +5296,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137195149692"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 194,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142934909227"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 189,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142950702841"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 227,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142969279012"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 190,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142985131593"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 182,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143000721874"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 212,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143017258704"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 225,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143032282256"
   },
   {
    "project": "vercel-ai",
@@ -4522,6 +5648,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137309154589"
   },
   {
+   "project": "vercel-ai",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 95,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142915595736"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 115,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142944206535"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 87,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142962486298"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 92,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142978780668"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 91,
+   "queue_s": 11,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142994280256"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 88,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143010902290"
+  },
+  {
+   "project": "vercel-ai",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 88,
+   "queue_s": 11,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143026159686"
+  },
+  {
    "project": "pydantic",
    "runner": "github",
    "rep": "c1",
@@ -4590,6 +5786,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137196630120"
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 129,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142939016725"
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 127,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142955286573"
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 157,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142973770539"
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 133,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142989576685"
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 121,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143004871028"
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 110,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143021490699"
+  },
+  {
+   "project": "pydantic",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 164,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143036662229"
   },
   {
    "project": "pydantic",
@@ -4872,6 +6138,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137310516806"
   },
   {
+   "project": "pydantic",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 84,
+   "queue_s": 60,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142918040904"
+  },
+  {
+   "project": "pydantic",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 86,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142946816090"
+  },
+  {
+   "project": "pydantic",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 89,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142964994733"
+  },
+  {
+   "project": "pydantic",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 94,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142981313147"
+  },
+  {
+   "project": "pydantic",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 85,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142996886332"
+  },
+  {
+   "project": "pydantic",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 85,
+   "queue_s": 25,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143013412725"
+  },
+  {
+   "project": "pydantic",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 82,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143028448624"
+  },
+  {
    "project": "typescript",
    "runner": "github",
    "rep": "c1",
@@ -4940,6 +6276,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137195149725"
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 401,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142934909454"
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 542,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142950702923"
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 411,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142969279249"
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 406,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142985131665"
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 520,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143000722013"
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 523,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143017258709"
+  },
+  {
+   "project": "typescript",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 405,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143032282339"
   },
   {
    "project": "typescript",
@@ -5222,6 +6628,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137309154599"
   },
   {
+   "project": "typescript",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 240,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142915595905"
+  },
+  {
+   "project": "typescript",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 233,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142944206420"
+  },
+  {
+   "project": "typescript",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 237,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142962486393"
+  },
+  {
+   "project": "typescript",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 339,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142978780773"
+  },
+  {
+   "project": "typescript",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 249,
+   "queue_s": 10,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142994280268"
+  },
+  {
+   "project": "typescript",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 236,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143010902007"
+  },
+  {
+   "project": "typescript",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 236,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143026159461"
+  },
+  {
    "project": "vite",
    "runner": "github",
    "rep": "c1",
@@ -5290,6 +6766,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137196896787"
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 248,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142939506282"
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 441,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142956898564"
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 247,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142973883799"
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 271,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142989643372"
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 251,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143006502637"
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 267,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143022928439"
+  },
+  {
+   "project": "vite",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 614,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143036619247"
   },
   {
    "project": "vite",
@@ -5572,6 +7118,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137310974954"
   },
   {
+   "project": "vite",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "failure",
+   "seconds": 115,
+   "queue_s": 136,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142918473711"
+  },
+  {
+   "project": "vite",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 107,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142946898247"
+  },
+  {
+   "project": "vite",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "failure",
+   "seconds": 150,
+   "queue_s": 13,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142965230491"
+  },
+  {
+   "project": "vite",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "failure",
+   "seconds": 104,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142982639333"
+  },
+  {
+   "project": "vite",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 105,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142997158806"
+  },
+  {
+   "project": "vite",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 109,
+   "queue_s": 21,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143013617009"
+  },
+  {
+   "project": "vite",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 102,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143028746477"
+  },
+  {
    "project": "vue",
    "runner": "github",
    "rep": "c1",
@@ -5640,6 +7256,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137197830017"
+  },
+  {
+   "project": "vue",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 70,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142941526614"
+  },
+  {
+   "project": "vue",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 53,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142958205339"
+  },
+  {
+   "project": "vue",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 59,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142976639471"
+  },
+  {
+   "project": "vue",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 61,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142992097231"
+  },
+  {
+   "project": "vue",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 64,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143007209857"
+  },
+  {
+   "project": "vue",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 50,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143023962713"
+  },
+  {
+   "project": "vue",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 65,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143039381131"
   },
   {
    "project": "vue",
@@ -5922,6 +7608,76 @@
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137311305454"
   },
   {
+   "project": "vue",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 31,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142920594349"
+  },
+  {
+   "project": "vue",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 34,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142948391893"
+  },
+  {
+   "project": "vue",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 32,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142966557700"
+  },
+  {
+   "project": "vue",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 53,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142983103877"
+  },
+  {
+   "project": "vue",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 34,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142998363798"
+  },
+  {
+   "project": "vue",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 30,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143015169448"
+  },
+  {
+   "project": "vue",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 28,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143029866211"
+  },
+  {
    "project": "fd",
    "runner": "github",
    "rep": "c1",
@@ -5990,6 +7746,76 @@
    "queue_s": 2,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45018238071/job/137198054611"
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 72,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46728999278/job/142942373387"
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 73,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46733398951/job/142958857621"
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 71,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46738605998/job/142977335563"
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 70,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46743032168/job/142992808702"
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 67,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46747346582/job/143007963973"
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 66,
+   "queue_s": 3,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46751950852/job/143024529316"
+  },
+  {
+   "project": "fd",
+   "runner": "github",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 71,
+   "queue_s": 2,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46756176193/job/143040083666"
   },
   {
    "project": "fd",
@@ -6270,6 +8096,76 @@
    "queue_s": 10,
    "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865",
    "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/45055313865/job/137311519090"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "rep": "s1",
+   "conclusion": "success",
+   "seconds": 35,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46723645390/job/142921039660"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "rep": "s2",
+   "conclusion": "success",
+   "seconds": 43,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46731581701/job/142948872459"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "rep": "s3",
+   "conclusion": "success",
+   "seconds": 41,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46736704412/job/142967004325"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "rep": "s4",
+   "conclusion": "success",
+   "seconds": 37,
+   "queue_s": 9,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46741241263/job/142983804604"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "rep": "s5",
+   "conclusion": "success",
+   "seconds": 35,
+   "queue_s": 8,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46745563101/job/142998821699"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "rep": "s6",
+   "conclusion": "success",
+   "seconds": 39,
+   "queue_s": 20,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46750186354/job/143015596914"
+  },
+  {
+   "project": "fd",
+   "runner": "premium-8",
+   "rep": "s7",
+   "conclusion": "success",
+   "seconds": 38,
+   "queue_s": 7,
+   "run_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583",
+   "job_url": "https://github.com/sengirunners/benchmarks/actions/runs/46754443583/job/143030247014"
   }
  ]
 }
