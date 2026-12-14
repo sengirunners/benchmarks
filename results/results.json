@@ -1,7 +1,7 @@
 {
  "page": "https://sengi.run/benchmarks",
  "measured": "2026-12-01",
- "last_checked": "2026-12-06",
+ "last_checked": "2026-12-14",
  "bench_repo": "sengirunners/benchmarks",
  "bench_commit": "df58c01a8c3fa237c9903327dcde159b06c7c6bc",
  "method": {
