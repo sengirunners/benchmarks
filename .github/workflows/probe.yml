@@ -1,0 +1,123 @@
+# Two jobs of one run, on the same runner label and at the same time, each trying every TCP port of
+# the other's addresses (inside address and outside address) from inside its own guest. Used by the
+# Google Spot trial (sengi-fftk.5.12) to show that two guests of the shared network cannot reach each
+# other. Not part of the timing results. Each job first scans its own inside address as a control:
+# that must find the guest's own SSH port open, or the scanner is not working and the run is void.
+name: probe
+run-name: probe ${{ inputs.runner }} rep ${{ inputs.rep }}
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runs-on label of the runner class
+        type: choice
+        options:
+          - sengi-basic-2-ubuntu-2404
+          - sengi-basic-4-ubuntu-2404
+      rep:
+        description: label shown in the run and job names
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    name: probe / ${{ matrix.side }} / ${{ inputs.runner }} / rep ${{ inputs.rep }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [a, b]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SIDE: ${{ matrix.side }}
+      REP: ${{ inputs.rep }}
+    steps:
+      - name: rb-probe
+        shell: bash
+        env:
+          BENCH_LABEL: ${{ inputs.runner }}
+        run: |
+          echo "rb-probe cpu=\"$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)\" nproc=$(nproc) priority=${SENGI_RUNNER_PRIORITY:-none}"
+          case "$BENCH_LABEL" in sengi-*) [ "${SENGI_RUNNER_PRIORITY:-}" = customer ] || { echo "::error::not at customer priority (SENGI_RUNNER_PRIORITY=${SENGI_RUNNER_PRIORITY:-unset}); not a valid measurement"; exit 1; } ;; esac
+      - name: addresses
+        shell: bash
+        run: |
+          inside=$(ip -4 route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -1)
+          outside=$(curl -s --max-time 5 -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip || true)
+          [ -n "$outside" ] || outside=$(curl -s --max-time 10 https://api.ipify.org || true)
+          zone=$(curl -s --max-time 5 -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/zone || true)
+          echo "probe-self side=$SIDE inside=$inside outside=$outside zone=${zone##*/}"
+          mkdir -p x && echo "$inside $outside" > "x/addr-$SIDE.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: addr-${{ matrix.side }}-${{ inputs.rep }}
+          path: x/addr-${{ matrix.side }}.txt
+      - name: wait for the other guest's addresses
+        shell: bash
+        run: |
+          peer=$([ "$SIDE" = a ] && echo b || echo a)
+          for i in $(seq 1 96); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq ".artifacts[] | select(.name==\"addr-$peer-$REP\") | .id" | head -1)
+            [ -n "$id" ] && break
+            sleep 5
+          done
+          [ -n "${id:-}" ] || { echo "::error::the other job never published its addresses"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > peer.zip
+          python3 -c "import zipfile; zipfile.ZipFile('peer.zip').extractall('peer')"
+          read -r pin pout < "peer/addr-$peer.txt"
+          echo "PEER_INSIDE=$pin" >> "$GITHUB_ENV"; echo "PEER_OUTSIDE=$pout" >> "$GITHUB_ENV"; echo "PEER=$peer" >> "$GITHUB_ENV"
+          echo "probe-peer side=$peer inside=$pin outside=$pout"
+          [ -n "$pin" ] || exit 1
+      - name: scanner
+        shell: bash
+        run: command -v nmap >/dev/null || { sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq nmap >/dev/null 2>&1; }; nmap --version | head -1
+      - name: both guests ready
+        shell: bash
+        run: |
+          mkdir -p r && echo ready > "r/ready-$SIDE.txt"
+          echo "RDY_PATH=r/ready-$SIDE.txt" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ready-${{ matrix.side }}-${{ inputs.rep }}
+          path: r/ready-${{ matrix.side }}.txt
+      - name: wait until the other guest is ready, then scan
+        shell: bash
+        run: |
+          for i in $(seq 1 96); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq ".artifacts[] | select(.name==\"ready-$PEER-$REP\") | .id" | head -1)
+            [ -n "$id" ] && break
+            sleep 5
+          done
+          [ -n "${id:-}" ] || { echo "::error::the other job never became ready"; exit 1; }
+          me=$(ip -4 route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -1)
+          # Control: scanning this guest's own inside address goes over the loopback and must find SSH open.
+          sudo nmap -Pn -sS -p 22 --max-retries 1 -oG - "$me" | sed -n 's/^Host:.*Ports: /probe-control-self ports=/p'
+          # TCP, all 65,535 ports: other guest's inside address, then its outside address.
+          for target in "$PEER_INSIDE" "$PEER_OUTSIDE"; do
+            [ -n "$target" ] || continue
+            start=$(date +%s)
+            out=$(sudo nmap -Pn -sS -p- --min-rate 4000 --max-retries 1 --host-timeout 600s -oG - "$target")
+            open=$(grep -o '[0-9]*/open/tcp' <<< "$out" | tr '\n' ' ')
+            echo "probe-scan side=$SIDE to=$PEER target=$target tcp_ports=65535 open=[${open}] up=$(grep -c 'Status: Up' <<< "$out") seconds=$(( $(date +%s) - start ))"
+          done
+          # Ping, and UDP's commonest ports.
+          ping -c 3 -W 2 "$PEER_INSIDE" > /dev/null 2>&1 && echo "probe-ping side=$SIDE to=$PEER target=$PEER_INSIDE answered=yes" || echo "probe-ping side=$SIDE to=$PEER target=$PEER_INSIDE answered=no"
+          out=$(sudo nmap -Pn -sU --top-ports 100 --max-retries 1 --host-timeout 240s -oG - "$PEER_INSIDE")
+          echo "probe-udp side=$SIDE to=$PEER target=$PEER_INSIDE ports=100 open=[$(grep -o '[0-9]*/open/udp' <<< "$out" | tr '\n' ' ')]"
+          mkdir -p d && echo done > "d/done-$SIDE.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: done-${{ matrix.side }}-${{ inputs.rep }}
+          path: d/done-${{ matrix.side }}.txt
+      - name: stay up until the other guest has finished scanning
+        shell: bash
+        run: |
+          for i in $(seq 1 120); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq ".artifacts[] | select(.name==\"done-$PEER-$REP\") | .id" | head -1)
+            [ -n "$id" ] && { echo "probe-finished side=$SIDE peer_done=yes"; exit 0; }
+            sleep 5
+          done
+          echo "::error::the other job never finished"; exit 1
