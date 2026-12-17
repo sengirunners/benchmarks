@@ -1,0 +1,42 @@
+# A job that only prints where it runs and waits, for the Google Spot trial (sengi-fftk.5.12): volume for the
+# clean-up check, and a long job to take back. Not part of the timing results.
+name: hold
+run-name: hold ${{ inputs.runner }} rep ${{ inputs.rep }}
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runs-on label of the runner class
+        type: choice
+        options:
+          - sengi-basic-2-ubuntu-2404
+          - sengi-basic-4-ubuntu-2404
+      rep:
+        description: label shown in the run and job names
+        type: string
+        required: true
+      seconds:
+        description: how long to wait
+        type: string
+        default: '30'
+permissions:
+  contents: read
+jobs:
+  hold:
+    name: hold / ${{ inputs.runner }} / rep ${{ inputs.rep }}
+    runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - name: rb-probe
+        shell: bash
+        env:
+          BENCH_LABEL: ${{ inputs.runner }}
+          WAIT: ${{ inputs.seconds }}
+        run: |
+          echo "rb-probe cpu=\"$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)\" nproc=$(nproc) priority=${SENGI_RUNNER_PRIORITY:-none} zone=$(curl -s --max-time 5 -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/zone | sed 's|.*/||')"
+          case "$BENCH_LABEL" in sengi-*) [ "${SENGI_RUNNER_PRIORITY:-}" = customer ] || { echo "::error::not at customer priority (SENGI_RUNNER_PRIORITY=${SENGI_RUNNER_PRIORITY:-unset}); not a valid measurement"; exit 1; } ;; esac
+          echo "hold-start $(date -u +%H:%M:%S)"
+          for i in $(seq 1 "$WAIT"); do sleep 1; done
+          echo "hold-end $(date -u +%H:%M:%S)"
