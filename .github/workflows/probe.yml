@@ -81,6 +81,8 @@ jobs:
           [ -n "${ref:-}" ] || { echo "::error::the other job never became ready"; exit 1; }
           # Control: scanning this guest's own inside address goes over the loopback and must find SSH open.
           sudo nmap -Pn -sS -p 22 --max-retries 1 -oG - "$ME" | sed -n 's/^Host:.*Ports: /probe-control-self ports=/p'
+          # Control across the network: a port known to be open elsewhere must be seen as open.
+          sudo nmap -Pn -sS -p 443 --max-retries 2 -oG - github.com | sed -n 's/^Host:.*Ports: /probe-control-remote ports=/p'
           # TCP, all 65,535 ports: the other guest's inside address, then its outside address.
           for target in "$PEER_INSIDE" "$PEER_OUTSIDE"; do
             [ -n "$target" ] || continue
