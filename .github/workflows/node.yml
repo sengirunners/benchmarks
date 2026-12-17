@@ -1,0 +1,56 @@
+# One npm project's install, build and tests, timed step by step on one runner class. Not part of
+# the timing results: collect.yml reads bench.yml's runs only. No cache, so every install is cold.
+# Workload: microsoft/TypeScript@v6.0.3, the same steps as bench.yml's "typescript" job.
+name: node
+run-name: node ${{ inputs.runner }} rep ${{ inputs.rep }}
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runs-on label of the runner class
+        type: choice
+        options:
+          - ubuntu-24.04
+          - sengi-basic-2-ubuntu-2404
+          - sengi-premium-2-ubuntu-2404
+          - sengi-basic-4-ubuntu-2404
+          - sengi-premium-4-ubuntu-2404
+          - sengi-basic-8-ubuntu-2404
+          - sengi-premium-8-ubuntu-2404
+      rep:
+        description: label shown in the run and job names
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  node:
+    name: node / ${{ inputs.runner }} / rep ${{ inputs.rep }}
+    runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - name: rb-probe
+        shell: bash
+        env:
+          BENCH_LABEL: ${{ inputs.runner }}
+        run: |
+          echo "rb-probe cpu=\"$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)\" nproc=$(nproc) mem_kib=$(awk '/MemTotal/{print $2}' /proc/meminfo) priority=${SENGI_RUNNER_PRIORITY:-none}"
+          # A Sengi job must run at the priority a paying customer gets, never internal (see README).
+          case "$BENCH_LABEL" in sengi-*) [ "${SENGI_RUNNER_PRIORITY:-}" = customer ] || { echo "::error::not at customer priority (SENGI_RUNNER_PRIORITY=${SENGI_RUNNER_PRIORITY:-unset}); not a valid measurement"; exit 1; } ;; esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: microsoft/TypeScript
+          ref: 050880ce59e30b356b686bd3144efe24f875ebc8 # v6.0.3
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install
+        run: npm ci
+      - name: Build tests
+        run: npx hereby tests --bundle=true
+      - name: Tests
+        run: npm run test -- --no-lint --bundle=true
