@@ -85,14 +85,14 @@ jobs:
           for target in "$PEER_INSIDE" "$PEER_OUTSIDE"; do
             [ -n "$target" ] || continue
             start=$(date +%s)
-            out=$(sudo nmap -Pn -sS -p- --min-rate 4000 --max-retries 1 --host-timeout 600s -oG - "$target")
-            open=$(grep -o '[0-9]*/open/tcp' <<< "$out" | tr '\n' ' ')
-            echo "probe-scan side=$SIDE to=$PEERSIDE target=$target tcp_ports=65535 open=[${open}] seconds=$(( $(date +%s) - start ))"
+            out=$(sudo nmap -Pn -sS -p- --min-rate 4000 --max-retries 1 --host-timeout 600s -oG - "$target" || true)
+            open=$(grep -o '[0-9]*/open/tcp' <<< "$out" | tr '\n' ' ' || true)
+            echo "probe-scan side=$SIDE to=$PEERSIDE target=$target tcp_ports=65535 open=[${open}] finished=$(grep -c '^# Nmap done' <<< "$out" || true) seconds=$(( $(date +%s) - start ))"
           done
           # Ping, and UDP's commonest ports.
           ping -c 3 -W 2 "$PEER_INSIDE" > /dev/null 2>&1 && echo "probe-ping side=$SIDE to=$PEERSIDE target=$PEER_INSIDE answered=yes" || echo "probe-ping side=$SIDE to=$PEERSIDE target=$PEER_INSIDE answered=no"
-          out=$(sudo nmap -Pn -sU --top-ports 100 --max-retries 1 --host-timeout 240s -oG - "$PEER_INSIDE")
-          echo "probe-udp side=$SIDE to=$PEERSIDE target=$PEER_INSIDE ports=100 open=[$(grep -o '[0-9]*/open/udp' <<< "$out" | tr '\n' ' ')]"
+          out=$(sudo nmap -Pn -sU --top-ports 100 --max-retries 1 --host-timeout 240s -oG - "$PEER_INSIDE" || true)
+          echo "probe-udp side=$SIDE to=$PEERSIDE target=$PEER_INSIDE ports=100 open=[$(grep -o '[0-9]*/open/udp' <<< "$out" | tr '\n' ' ' || true)] finished=$(grep -c '^# Nmap done' <<< "$out" || true)"
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$P-$SIDE-done" -f "sha=$GITHUB_SHA" > /dev/null
       - name: stay up until the other guest has finished scanning
         shell: bash
