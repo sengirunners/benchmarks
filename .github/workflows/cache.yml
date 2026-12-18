@@ -1,0 +1,76 @@
+# Saves a cache in one job and restores it in a second, fresh guest, and says where each ran and
+# which cache proxy it had. Used to prove that a Google guest saves and restores through Sengi's
+# cache (sengi-fftk.5.13): the entry must then show in Sengi's github_cache_entry table for this
+# repository, with the key below. Not part of the timing results; no timing is read from it.
+name: cache
+run-name: cache ${{ inputs.runner }} rep ${{ inputs.rep }}
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runs-on label of the runner class
+        type: choice
+        options:
+          - sengi-basic-2-ubuntu-2404
+          - sengi-basic-4-ubuntu-2404
+      rep:
+        description: label shown in the run and job names, and part of the cache key
+        type: string
+        required: true
+permissions:
+  contents: read
+env:
+  KEY: cache-check-${{ inputs.rep }}-${{ github.run_id }}
+jobs:
+  save:
+    name: save / ${{ inputs.runner }} / rep ${{ inputs.rep }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 15
+    outputs:
+      hash: ${{ steps.make.outputs.hash }}
+    steps:
+      - name: where
+        run: |
+          echo "where: vendor=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null) product=$(cat /sys/class/dmi/id/product_name 2>/dev/null) image=${ImageVersion:-unknown} priority=${SENGI_RUNNER_PRIORITY:-none}"
+          echo "proxy: $(sudo sha256sum /usr/local/share/cache-proxy/cache-proxy 2>/dev/null | cut -d' ' -f1) unit=$(systemctl is-active cache-proxy.service)"
+          sudo head -n 1 /var/log/cacheproxy.log 2>/dev/null || echo "proxy: no log"
+          grep -q '^CUSTOM_ACTIONS_CACHE_URL=' /etc/environment && echo "cache: Sengi's (CUSTOM_ACTIONS_CACHE_URL set)" || { echo "::error::no CUSTOM_ACTIONS_CACHE_URL: this guest uses GitHub's cache store, not Sengi's"; exit 1; }
+      - id: make
+        name: make 64 MiB of random data
+        run: |
+          mkdir -p data && head -c 67108864 /dev/urandom > data/blob
+          echo "hash=$(sha256sum data/blob | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: data
+          key: ${{ env.KEY }}
+      - name: proxy log
+        if: always()
+        run: sudo tail -n 20 /var/log/cacheproxy.log 2>/dev/null || true
+  restore:
+    name: restore / ${{ inputs.runner }} / rep ${{ inputs.rep }}
+    needs: save
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 15
+    steps:
+      - name: where
+        run: |
+          echo "where: vendor=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null) product=$(cat /sys/class/dmi/id/product_name 2>/dev/null) image=${ImageVersion:-unknown} priority=${SENGI_RUNNER_PRIORITY:-none}"
+          echo "proxy: $(sudo sha256sum /usr/local/share/cache-proxy/cache-proxy 2>/dev/null | cut -d' ' -f1) unit=$(systemctl is-active cache-proxy.service)"
+          sudo head -n 1 /var/log/cacheproxy.log 2>/dev/null || echo "proxy: no log"
+          grep -q '^CUSTOM_ACTIONS_CACHE_URL=' /etc/environment && echo "cache: Sengi's (CUSTOM_ACTIONS_CACHE_URL set)" || { echo "::error::no CUSTOM_ACTIONS_CACHE_URL: this guest uses GitHub's cache store, not Sengi's"; exit 1; }
+      - uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: data
+          key: ${{ env.KEY }}
+          fail-on-cache-miss: true
+      - name: compare
+        env:
+          WANT: ${{ needs.save.outputs.hash }}
+        run: |
+          have=$(sha256sum data/blob | cut -d' ' -f1)
+          echo "restored $have, saved $WANT"
+          [ "$have" = "$WANT" ] || { echo "::error::restored data differs from what was saved"; exit 1; }
+      - name: proxy log
+        if: always()
+        run: sudo tail -n 20 /var/log/cacheproxy.log 2>/dev/null || true
