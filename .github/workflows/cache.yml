@@ -34,7 +34,12 @@ jobs:
           echo "where: vendor=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null) product=$(cat /sys/class/dmi/id/product_name 2>/dev/null) image=${ImageVersion:-unknown} priority=${SENGI_RUNNER_PRIORITY:-none}"
           echo "proxy: $(sudo sha256sum /usr/local/share/cache-proxy/cache-proxy 2>/dev/null | cut -d' ' -f1) unit=$(systemctl is-active cache-proxy.service)"
           sudo head -n 1 /var/log/cacheproxy.log 2>/dev/null || echo "proxy: no log"
-          grep -q '^CUSTOM_ACTIONS_CACHE_URL=' /etc/environment && echo "cache: Sengi's (CUSTOM_ACTIONS_CACHE_URL set)" || { echo "::error::no CUSTOM_ACTIONS_CACHE_URL: this guest uses GitHub's cache store, not Sengi's"; exit 1; }
+          # The URL is written for every Sengi guest, but only an image with the cache proxy and Sengi's
+          # runner uses it: without the proxy, actions/cache quietly goes to GitHub's store (seen on the
+          # old Google image, 2026-12-18). So both are required here.
+          grep -q '^CUSTOM_ACTIONS_CACHE_URL=' /etc/environment || { echo "::error::no CUSTOM_ACTIONS_CACHE_URL: this guest uses GitHub's cache store, not Sengi's"; exit 1; }
+          [ "$(systemctl is-active cache-proxy.service)" = active ] || { echo "::error::no running cache proxy: actions/cache here goes to GitHub's store, not Sengi's"; exit 1; }
+          echo "cache: Sengi's (proxy running, CUSTOM_ACTIONS_CACHE_URL set)"
       - id: make
         name: make 64 MiB of random data
         run: |
@@ -58,7 +63,12 @@ jobs:
           echo "where: vendor=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null) product=$(cat /sys/class/dmi/id/product_name 2>/dev/null) image=${ImageVersion:-unknown} priority=${SENGI_RUNNER_PRIORITY:-none}"
           echo "proxy: $(sudo sha256sum /usr/local/share/cache-proxy/cache-proxy 2>/dev/null | cut -d' ' -f1) unit=$(systemctl is-active cache-proxy.service)"
           sudo head -n 1 /var/log/cacheproxy.log 2>/dev/null || echo "proxy: no log"
-          grep -q '^CUSTOM_ACTIONS_CACHE_URL=' /etc/environment && echo "cache: Sengi's (CUSTOM_ACTIONS_CACHE_URL set)" || { echo "::error::no CUSTOM_ACTIONS_CACHE_URL: this guest uses GitHub's cache store, not Sengi's"; exit 1; }
+          # The URL is written for every Sengi guest, but only an image with the cache proxy and Sengi's
+          # runner uses it: without the proxy, actions/cache quietly goes to GitHub's store (seen on the
+          # old Google image, 2026-12-18). So both are required here.
+          grep -q '^CUSTOM_ACTIONS_CACHE_URL=' /etc/environment || { echo "::error::no CUSTOM_ACTIONS_CACHE_URL: this guest uses GitHub's cache store, not Sengi's"; exit 1; }
+          [ "$(systemctl is-active cache-proxy.service)" = active ] || { echo "::error::no running cache proxy: actions/cache here goes to GitHub's store, not Sengi's"; exit 1; }
+          echo "cache: Sengi's (proxy running, CUSTOM_ACTIONS_CACHE_URL set)"
       - uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
         with:
           path: data
