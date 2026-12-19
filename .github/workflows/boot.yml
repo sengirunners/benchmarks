@@ -1,0 +1,46 @@
+# Boot facts of one runner guest: when its kernel started, when SSH listened, when the first
+# login came in, in the guest's own clock. Read with the control server's times for the same
+# guest to split a start into Google's or AWS's part and ours. Not part of the timing results:
+# collect.yml reads bench.yml's runs only.
+name: boot
+run-name: boot ${{ inputs.runner }} rep ${{ inputs.rep }}
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runs-on label of the runner class
+        type: choice
+        options:
+          - sengi-basic-2-ubuntu-2404
+          - sengi-basic-4-ubuntu-2404
+          - sengi-basic-8-ubuntu-2404
+          - sengi-premium-2-ubuntu-2404
+          - sengi-premium-4-ubuntu-2404
+          - sengi-premium-8-ubuntu-2404
+      rep:
+        description: label shown in the run and job names
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  boot:
+    name: boot / ${{ inputs.runner }} / rep ${{ inputs.rep }}
+    runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - name: boot facts
+        shell: bash
+        run: |
+          echo "rb-probe nproc=$(nproc) priority=${SENGI_RUNNER_PRIORITY:-none}"
+          up=$(cut -d' ' -f1 /proc/uptime); now=$(date +%s.%N)
+          echo "boot-now epoch=$now uptime=$up kernel_epoch=$(echo "$now - $up" | bc)"
+          echo "boot-platform $(cloud-init query platform 2>/dev/null) $(uname -r)"
+          for u in ssh.socket cloud-init-local.service cloud-init.service cloud-final.service systemd-networkd-wait-online.service docker.service; do
+            echo "boot-unit $u $(systemctl show "$u" -p ActiveEnterTimestampMonotonic --value)"
+          done
+          systemd-analyze || true
+          echo "boot-sshd"; sudo journalctl -b -o short-monotonic --no-pager -u ssh.service -u ssh.socket 2>/dev/null | grep -E 'Accepted|Listening|Started' | head -8
+          sudo cloud-init analyze blame 2>/dev/null | head -8 || true

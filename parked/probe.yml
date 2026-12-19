@@ -1,3 +1,8 @@
+# PARKED 2026-12-19: this workflow needs contents: write (it passes messages as tags), which
+# scripts/check_workflows.rb forbids for any job on a measured runner, and collect.yml runs that
+# check. The Google isolation test it ran is done (sengi-fftk.5.12). To run it again, copy it back
+# to .github/workflows for one run in a pull request, then park it again.
+
 # Two jobs of one run, on the same runner label and at the same time, each trying every TCP port of
 # the other's addresses (inside address and outside address) from inside its own guest. Used by the
 # Google Spot trial (sengi-fftk.5.12) to show that two guests of the shared network cannot reach each

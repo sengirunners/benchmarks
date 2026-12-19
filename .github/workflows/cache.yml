@@ -25,6 +25,8 @@ jobs:
   save:
     name: save / ${{ inputs.runner }} / rep ${{ inputs.rep }}
     runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
     timeout-minutes: 15
     outputs:
       hash: ${{ steps.make.outputs.hash }}
@@ -56,6 +58,8 @@ jobs:
     name: restore / ${{ inputs.runner }} / rep ${{ inputs.rep }}
     needs: save
     runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
     timeout-minutes: 15
     steps:
       - name: where
