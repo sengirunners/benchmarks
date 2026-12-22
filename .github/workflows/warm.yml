@@ -1,0 +1,30 @@
+# A few one-line jobs every 20 minutes. A cloud zone that has not started a machine from our image for
+# more than about 45 minutes starts the next one slowly; this keeps the zones ready (sengi-fftk.5.19).
+# Not part of the timing results.
+name: warm
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: warm
+  cancel-in-progress: false
+jobs:
+  warm:
+    name: warm / ${{ matrix.n }}
+    runs-on: sengi-basic-2-ubuntu-2404
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: where
+        shell: bash
+        run: |
+          zone=$(curl -s --max-time 5 -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/zone | sed 's|.*/||' || true)
+          echo "zone=${zone:-none}"
