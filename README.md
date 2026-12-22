@@ -86,9 +86,6 @@ GITHUB_REPOSITORY=<you>/benchmarks python3 scripts/collect.py
 `hw.yml` records one runner's hardware and a short CPU benchmark (sysbench); it is not part of the
 timings.
 
-`warm.yml` starts a few one-line jobs every 20 minutes so that machine starts stay quick; it is not part
-of the timings.
-
 ## Safety of this repository
 
 The workflows start only by hand (`workflow_dispatch`) or on a schedule; pull requests from forks
