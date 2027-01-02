@@ -1,48 +1,105 @@
-# Hardware record for one runner class: CPU model, vCPU count, memory, disk, and a short CPU
-# benchmark (sysbench). Not part of the timing results.
+# Branch azure-image-proof-20270102 only: what a customer could notice in a new runner image
+# (sengi-jr25). Each step is a check of its own, so one failure does not hide the next.
 name: hw
 run-name: hw ${{ inputs.runner }} rep ${{ inputs.rep }}
 on:
   workflow_dispatch:
     inputs:
       runner:
-        description: runs-on label of the runner class
-        type: choice
-        options:
-          - ubuntu-24.04
-          - sengi-basic-2-ubuntu-2404
-          - sengi-premium-2-ubuntu-2404
-          - sengi-basic-4-ubuntu-2404
-          - sengi-premium-4-ubuntu-2404
+        description: the label of one test guest
+        type: string
+        required: true
       rep:
-        description: label shown in the run and job names
         type: string
         required: true
 permissions:
   contents: read
 jobs:
-  hw:
-    name: hw / ${{ inputs.runner }} / rep ${{ inputs.rep }}
+  checks:
     runs-on: ${{ inputs.runner }}
-    permissions:
-      contents: read
-    timeout-minutes: 10
-    steps:
-      - name: rb-probe
+    timeout-minutes: 25
+    defaults:
+      run:
         shell: bash
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    steps:
+      - name: image
+        run: echo "image=$ImageVersion runner=$(nproc) vCPU"
+      - name: default versions
         run: |
-          m=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)
-          case "$m" in *EPYC*) fam="AMD EPYC";; *Ryzen*) fam="AMD Ryzen";; *Xeon*|*XEON*) fam="Intel Xeon";; *Intel*) fam="Intel";; *AMD*) fam="AMD";; *) fam="other";; esac
-          ghz=$(awk -F: '/cpu MHz/{printf "%.1f", $2/1000; exit}' /proc/cpuinfo)
-          echo "rb-probe cpu=\"$fam\" ghz=${ghz:-unknown} nproc=$(nproc) mem_kib=$(awk '/MemTotal/{print $2}' /proc/meminfo) swap_kib=$(awk '/SwapTotal/{print $2}' /proc/meminfo)"
-      - name: lscpu
+          for c in "node --version" "npm --version" "python3 --version" "python --version" "java -version" "go version" "ruby --version" "dotnet --version" "php --version" "rustc --version" "gcc --version" "docker --version" "docker compose version" "git --version" "kotlinc -version" "mvn --version" "gradle --version" "google-chrome --version" "microsoft-edge --version" "firefox --version" "chromedriver --version" "msedgedriver --version" "geckodriver --version" "aws --version" "az version -o tsv" "gcloud --version" "gh --version" "kubectl version --client" "terraform version" "pwsh --version" "n --version"; do
+            printf 'VER %s => %s\n' "$c" "$($c 2>&1 | head -1)"
+          done
+      - name: service container
+        if: always()
+        run: exec 3<>/dev/tcp/127.0.0.1/6379; printf 'PING\r\n' >&3; read -t 10 a <&3; echo "$a"; [[ "$a" == +PONG* ]]
+      - name: docker build and compose
+        if: always()
         run: |
-          echo "hw-model=$(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1)"
-          lscpu; nproc; free -g; df -h /; uname -a
-      - name: install sysbench
-        run: sudo apt-get install -y -qq sysbench >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq sysbench)
-      - name: sysbench
+          mkdir c && cd c && printf 'FROM alpine:3.20\nRUN echo built > /x\n' > Dockerfile
+          printf 'services:\n  a:\n    build: .\n    command: cat /x\n' > compose.yml
+          docker compose up --build --exit-code-from a | tee out; grep -q built out
+      - name: ruby 3.2
+        if: always()
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b
+        with:
+          ruby-version: '3.2'
+      - name: ruby 3.2 runs
+        if: always()
+        run: ruby --version | tee v; grep -q '^ruby 3\.2\.' v; ruby -ropenssl -rjson -e 'puts JSON.dump(a: OpenSSL::VERSION)'
+      - name: pypy 3.9
+        if: always()
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: 'pypy-3.9'
+      - name: pypy 3.9 runs
+        if: always()
+        run: python -c 'import sys,ssl; print(sys.version); assert sys.implementation.name == "pypy" and sys.version_info[:2] == (3, 9)'
+      - name: java 17
+        if: always()
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: kotlin on java 17
+        if: always()
         run: |
-          st=$(sysbench cpu --threads=1 --time=20 run | awk '/events per second/{print $4}')
-          mt=$(sysbench cpu --threads=$(nproc) --time=20 run | awk '/events per second/{print $4}')
-          echo "hw-sysbench st=$st mt=$mt nproc=$(nproc)"
+          java -version; echo 'fun main() = println("kotlin " + KotlinVersion.CURRENT)' > m.kt
+          kotlinc m.kt -include-runtime -d m.jar && java -jar m.jar
+      - name: kotlin on java 11
+        if: always()
+        continue-on-error: true
+        run: JAVA_HOME=$JAVA_HOME_11_X64 PATH=$JAVA_HOME_11_X64/bin:$PATH kotlinc m.kt -include-runtime -d m11.jar
+      - name: browsers with their drivers
+        if: always()
+        run: |
+          cat > drive.py <<'PY'
+          import json, subprocess, sys, time, urllib.request
+          def call(port, method, path, body=None):
+              r = urllib.request.Request(f'http://127.0.0.1:{port}{path}', method=method, data=json.dumps(body).encode() if body is not None else None, headers={'Content-Type': 'application/json'})
+              return json.load(urllib.request.urlopen(r, timeout=90))['value']
+          head = ['--headless=new', '--no-sandbox']
+          bad = 0
+          for name, driver, port, caps in [
+              ('chrome', 'chromedriver', 9515, {'browserName': 'chrome', 'goog:chromeOptions': {'args': head}}),
+              ('edge', 'msedgedriver', 9516, {'browserName': 'MicrosoftEdge', 'ms:edgeOptions': {'args': head}}),
+              ('firefox', 'geckodriver', 9517, {'browserName': 'firefox', 'moz:firefoxOptions': {'args': ['-headless']}})]:
+              p = subprocess.Popen([driver, f'--port={port}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+              try:
+                  time.sleep(2); t = time.time()
+                  s = call(port, 'POST', '/session', {'capabilities': {'alwaysMatch': caps}})
+                  call(port, 'POST', f"/session/{s['sessionId']}/url", {'url': 'data:text/html,<title>hello</title>'})
+                  title = call(port, 'GET', f"/session/{s['sessionId']}/title")
+                  shot = len(call(port, 'GET', f"/session/{s['sessionId']}/screenshot"))
+                  call(port, 'DELETE', f"/session/{s['sessionId']}")
+                  print(f"BROWSER {name} {s['capabilities']['browserVersion']} title={title} screenshot={shot} {time.time() - t:.1f}s"); bad += title != 'hello'
+              except Exception as e:
+                  bad += 1; print('BROWSER', name, 'FAILED', e, getattr(e, 'read', lambda: b'')()[:400])
+              finally:
+                  p.terminate()
+          sys.exit(bad)
+          PY
+          /usr/bin/python3 drive.py

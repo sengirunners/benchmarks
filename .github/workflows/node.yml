@@ -8,15 +8,8 @@ on:
     inputs:
       runner:
         description: runs-on label of the runner class
-        type: choice
-        options:
-          - ubuntu-24.04
-          - sengi-basic-2-ubuntu-2404
-          - sengi-premium-2-ubuntu-2404
-          - sengi-basic-4-ubuntu-2404
-          - sengi-premium-4-ubuntu-2404
-          - sengi-basic-8-ubuntu-2404
-          - sengi-premium-8-ubuntu-2404
+        type: string
+        required: true
       rep:
         description: label shown in the run and job names
         type: string
