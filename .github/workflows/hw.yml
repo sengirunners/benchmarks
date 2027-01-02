@@ -44,7 +44,23 @@ jobs:
           mkdir c && cd c && printf 'FROM alpine:3.20\nRUN echo built > /x\n' > Dockerfile
           printf 'services:\n  a:\n    build: .\n    command: cat /x\n' > compose.yml
           docker compose up --build --exit-code-from a | tee out; grep -q built out
-      # setup-ruby 3.2 is missing: ruby/setup-ruby is not on this repository's list of allowed actions.
+      # ruby/setup-ruby is not on this repository's list of allowed actions. This does by hand what it does
+      # for ruby-version 3.2: the preinstalled one if there is one, else the same prebuilt archive, same place.
+      - name: ruby 3.2
+        if: always()
+        run: |
+          . /etc/os-release; echo "RUBY os=$ID-$VERSION_ID"; [ "$ID-$VERSION_ID" = ubuntu-24.04 ]
+          v=3.2.11; p=/opt/hostedtoolcache/Ruby/$v/x64; t0=$(date +%s.%N)
+          if [ -e $p.complete ]; then how=preinstalled; else
+            how=downloaded; mkdir -p $p
+            curl -sSfL --retry 2 -o "$RUNNER_TEMP/ruby.tgz" https://github.com/ruby/ruby-builder/releases/download/ruby-$v/ruby-$v-ubuntu-24.04-x64.tar.gz
+            tar -xz -C "$(dirname $p)" -f "$RUNNER_TEMP/ruby.tgz"; touch $p.complete
+          fi
+          echo "RUBY $how in $(echo "$(date +%s.%N) - $t0" | bc) s"
+          export PATH=$p/bin:$PATH
+          ruby -v; bundle -v; ruby -ropenssl -e 'puts OpenSSL::OPENSSL_LIBRARY_VERSION'
+          [ "$(ruby -e 'print RUBY_VERSION')" = $v ]
+          gem install rack --no-document; ruby -e 'require "rack"; puts "RUBY rack " + Rack.release'
       - name: pypy 3.9
         if: always()
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
