@@ -27,7 +27,8 @@ jobs:
         ports: ['6379:6379']
     steps:
       - name: image
-        run: echo "image=$ImageVersion runner=$(nproc) vCPU"
+        run: |
+          echo "image=$ImageVersion runner=$(nproc) vCPU"
       - name: default versions
         run: |
           for c in "node --version" "npm --version" "python3 --version" "python --version" "java -version" "go version" "ruby --version" "dotnet --version" "php --version" "rustc --version" "gcc --version" "docker --version" "docker compose version" "git --version" "kotlinc -version" "mvn --version" "gradle --version" "google-chrome --version" "microsoft-edge --version" "firefox --version" "chromedriver --version" "msedgedriver --version" "geckodriver --version" "aws --version" "az version -o tsv" "gcloud --version" "gh --version" "kubectl version --client" "terraform version" "pwsh --version" "n --version"; do
@@ -35,7 +36,8 @@ jobs:
           done
       - name: service container
         if: always()
-        run: exec 3<>/dev/tcp/127.0.0.1/6379; printf 'PING\r\n' >&3; read -t 10 a <&3; echo "$a"; [[ "$a" == +PONG* ]]
+        run: |
+          exec 3<>/dev/tcp/127.0.0.1/6379; printf 'PING\r\n' >&3; read -t 10 a <&3; echo "$a"; [[ "$a" == +PONG* ]]
       - name: docker build and compose
         if: always()
         run: |
@@ -49,7 +51,8 @@ jobs:
           ruby-version: '3.2'
       - name: ruby 3.2 runs
         if: always()
-        run: ruby --version | tee v; grep -q '^ruby 3\.2\.' v; ruby -ropenssl -rjson -e 'puts JSON.dump(a: OpenSSL::VERSION)'
+        run: |
+          ruby --version | tee v; grep -q '^ruby 3\.2\.' v; ruby -ropenssl -rjson -e 'puts JSON.dump(a: OpenSSL::VERSION)'
       - name: pypy 3.9
         if: always()
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -57,7 +60,8 @@ jobs:
           python-version: 'pypy-3.9'
       - name: pypy 3.9 runs
         if: always()
-        run: python -c 'import sys,ssl; print(sys.version); assert sys.implementation.name == "pypy" and sys.version_info[:2] == (3, 9)'
+        run: |
+          python -c 'import sys,ssl; print(sys.version); assert sys.implementation.name == "pypy" and sys.version_info[:2] == (3, 9)'
       - name: java 17
         if: always()
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
@@ -72,7 +76,8 @@ jobs:
       - name: kotlin on java 11
         if: always()
         continue-on-error: true
-        run: JAVA_HOME=$JAVA_HOME_11_X64 PATH=$JAVA_HOME_11_X64/bin:$PATH kotlinc m.kt -include-runtime -d m11.jar
+        run: |
+          JAVA_HOME=$JAVA_HOME_11_X64 PATH=$JAVA_HOME_11_X64/bin:$PATH kotlinc m.kt -include-runtime -d m11.jar
       - name: browsers with their drivers
         if: always()
         run: |
