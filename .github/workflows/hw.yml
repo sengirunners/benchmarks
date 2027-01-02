@@ -34,6 +34,16 @@ jobs:
           for c in "node --version" "npm --version" "python3 --version" "python --version" "java -version" "go version" "ruby --version" "dotnet --version" "php --version" "rustc --version" "gcc --version" "docker --version" "docker compose version" "git --version" "kotlinc -version" "mvn --version" "gradle --version" "google-chrome --version" "microsoft-edge --version" "firefox --version" "chromedriver --version" "msedgedriver --version" "geckodriver --version" "aws --version" "az version -o tsv" "gcloud --version" "gh --version" "kubectl version --client" "terraform version" "pwsh --version" "n --version"; do
             printf 'VER %s => %s\n' "$c" "$($c 2>&1 | head -1)"
           done
+      - name: more tools
+        if: always()
+        run: |
+          for c in "helm version --short" "kind version" "kustomize version" "minikube version --short" "pulumi version" "ansible --version" "packer version" "composer --version" "phpunit --version" "swift --version" "julia --version" "ghc --version" "cabal --version" "stack --version" "cargo --version" "rustup --version" "sam --version" "session-manager-plugin --version" "parcel --version" "lerna --version" "newman --version" "yarn --version" "yq --version" "cmake --version" "conda --version" "podman --version" "buildah --version" "skopeo --version" "ant -version" "bazelisk version" "azcopy --version" "bicep --version" "fastlane --version" "zstd --version" "ninja --version" "git lfs version" "chromium --version" "clang --version" "psql --version" "mysql --version" "sqlite3 --version" "nginx -v" "apache2 -v" "pipx --version" "yamllint --version" "docker buildx version" "docker-credential-ecr-login version" "openssl version" "nbgv --version" "perl -e print($^V)"; do
+            printf 'VER %s => %s\n' "$c" "$(timeout 60 $c 2>&1 | grep -v '^$' | grep -m1 '[0-9]')"
+          done
+          dotnet --list-sdks | sed 's/^/LIST dotnet /'; for v in 8 11 17 21 25; do n=JAVA_HOME_${v}_X64; echo "LIST java $v ${!n}"; done
+          ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools $ANDROID_HOME/ndk $ANDROID_HOME/cmake | sed 's/^/LIST android /'
+          docker images --format 'LIST docker-image {{.Repository}}:{{.Tag}}'; git -C $VCPKG_INSTALLATION_ROOT rev-parse --short HEAD | sed 's/^/LIST vcpkg /'
+          pwsh -c 'Get-Module -ListAvailable | % { "LIST pwsh " + $_.Name + " " + $_.Version } | ? { $_ -notmatch "Az\\." }' || true
       - name: service container
         if: always()
         run: |
